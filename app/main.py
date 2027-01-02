@@ -18,4 +18,8 @@ def home():
     }
 
 
-app.include_router(health_router)
+app.include_router(
+    health_router,
+    prefix="/api/v1",
+    tags=["Health"]
+)
