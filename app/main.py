@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from app.api.routes.health import router as health_router
 
 
 app = FastAPI(
@@ -15,3 +16,6 @@ def home():
         "message": "Welcome to OpsPilot!",
         "status": "Application is running successfully"
     }
+
+
+app.include_router(health_router)
